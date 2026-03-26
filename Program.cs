@@ -13,10 +13,16 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
+    app.MapOpenApi("/doc/{documentName}.json");
+
+    app.MapScalarApiReference("/scalar",options =>
     {
-        options.Theme = ScalarTheme.BluePlanet;
+        options.Title = "Api Funcional";        
+        options.WithOpenApiRoutePattern("/doc/{documentName}.json");
+        options.AddDocument("v1", "Api Funcional V1");
+        options.WithTheme(ScalarTheme.Default);
+
+        
     });
 
     app.UseCors("Development");

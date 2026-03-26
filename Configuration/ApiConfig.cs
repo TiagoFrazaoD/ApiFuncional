@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using System.Text;
+using System.Text.Json;
 
 namespace APIFuncional.Configuration
 {
@@ -49,7 +51,29 @@ namespace APIFuncional.Configuration
     {
         public static WebApplicationBuilder AddDbOpenAPiConfig(this WebApplicationBuilder builder)
         {
-            builder.Services.AddOpenApi();
+            builder.Services.AddOpenApi("v1", o =>
+            {
+                o.AddDocumentTransformer((document, context, cancellationToken) =>
+                {
+                    document.Info = new()
+                    {
+                        Title = "API Funcional",
+                        Description = "API Funcional é uma API de exemplo para demonstrar as melhores práticas de desenvolvimento de APIs RESTful utilizando ASP.NET Core.",
+                        Version = "v1"
+                    };
+
+                    document.Servers = new List<OpenApiServer>
+            {
+                new OpenApiServer
+                {
+                    Url = "https://localhost:5001",
+                    Description = "Servidor de Desenvolvimento"
+                }
+            };
+
+                    return Task.CompletedTask;
+                });
+            });
 
             return builder;
         }
