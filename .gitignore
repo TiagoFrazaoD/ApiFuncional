@@ -280,7 +280,4 @@ obj/
 /node_modules
 /wwwroot/node_modules
 
-#Arquivos json
-.json
-
 # End of https://www.toptal.com/developers/gitignore/api/dotnetcore,aspnetcore
